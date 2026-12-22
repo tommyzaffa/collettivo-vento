@@ -1,0 +1,386 @@
+{
+"cantastorie/01": [
+1800,
+1200
+],
+"cantastorie/02": [
+1440,
+1800
+],
+"cantastorie/03": [
+1800,
+1200
+],
+"cantastorie/04": [
+1200,
+1800
+],
+"cantastorie/05": [
+1800,
+1200
+],
+"cantastorie/06": [
+1500,
+998
+],
+"cantastorie/07": [
+1200,
+1800
+],
+"cantastorie/08": [
+1280,
+853
+],
+"cantastorie/09": [
+1800,
+1200
+],
+"cantastorie/10": [
+1440,
+1800
+],
+"cantastorie/11": [
+1800,
+1200
+],
+"chapeau/01": [
+1800,
+1201
+],
+"chapeau/02": [
+1342,
+1800
+],
+"chapeau/03": [
+1800,
+1201
+],
+"chapeau/04": [
+1200,
+1800
+],
+"chapeau/05": [
+1800,
+1200
+],
+"chapeau/06": [
+1800,
+1201
+],
+"chapeau/07": [
+1800,
+1200
+],
+"chapeau/08": [
+1184,
+864
+],
+"chapeau/09": [
+1800,
+1200
+],
+"corpo-collettivo/01": [
+1600,
+1200
+],
+"corpo-collettivo/02": [
+1600,
+1200
+],
+"corpo-collettivo/03": [
+1600,
+1200
+],
+"corpo-collettivo/04": [
+1600,
+1200
+],
+"corpo-collettivo/05": [
+1200,
+1600
+],
+"diario-di-bordo/01": [
+1080,
+1350
+],
+"diario-di-bordo/02": [
+900,
+1248
+],
+"diario-di-bordo/03": [
+1080,
+1350
+],
+"diario-di-bordo/04": [
+1500,
+1110
+],
+"diario-di-bordo/05": [
+1168,
+1220
+],
+"diario-di-bordo/06": [
+853,
+1187
+],
+"gen-progetto-scolastico/01": [
+1440,
+1080
+],
+"gen-progetto-scolastico/02": [
+1148,
+861
+],
+"gen-progetto-scolastico/03": [
+1800,
+1350
+],
+"gen-progetto-scolastico/04": [
+1350,
+1800
+],
+"gen-progetto-scolastico/05": [
+1600,
+1204
+],
+"gen-progetto-scolastico/06": [
+1269,
+952
+],
+"gen-progetto-scolastico/07": [
+1600,
+1200
+],
+"gen/01": [
+1728,
+1152
+],
+"gen/02": [
+1800,
+1200
+],
+"gen/03": [
+1800,
+1200
+],
+"gen/04": [
+1152,
+768
+],
+"gen/05": [
+1800,
+1200
+],
+"gen/06": [
+1800,
+1200
+],
+"gen/07": [
+1800,
+1200
+],
+"immaginando-utoya/01": [
+1800,
+1350
+],
+"immaginando-utoya/02": [
+1072,
+1600
+],
+"immaginando-utoya/03": [
+1800,
+1350
+],
+"immaginando-utoya/04": [
+1080,
+1440
+],
+"immaginando-utoya/05": [
+1800,
+1350
+],
+"immaginando-utoya/06": [
+1080,
+1440
+],
+"immaginando-utoya/07": [
+1600,
+1512
+],
+"immaginando-utoya/08": [
+1080,
+1440
+],
+"invento/01": [
+1800,
+1331
+],
+"invento/02": [
+1800,
+1127
+],
+"invento/03": [
+540,
+720
+],
+"invento/04": [
+1600,
+1201
+],
+"invento/05": [
+640,
+480
+],
+"masciarone/01": [
+800,
+533
+],
+"membri/01": [
+889,
+1435
+],
+"membri/02": [
+1186,
+1800
+],
+"membri/03": [
+1200,
+1800
+],
+"membri/04": [
+1200,
+1800
+],
+"membri/05": [
+1212,
+1800
+],
+"membri/06": [
+752,
+1187
+],
+"membri/07": [
+1201,
+1800
+],
+"open-the-windows/01": [
+1280,
+854
+],
+"open-the-windows/02": [
+1004,
+1504
+],
+"open-the-windows/03": [
+1800,
+1200
+],
+"open-the-windows/04": [
+1004,
+1504
+],
+"open-the-windows/05": [
+1800,
+1202
+],
+"open-the-windows/06": [
+1200,
+1600
+],
+"open-the-windows/07": [
+1800,
+1200
+],
+"open-the-windows/08": [
+1280,
+854
+],
+"sagome/alessandro-tommasi": [
+686,
+1067
+],
+"sagome/ali": [
+703,
+1066
+],
+"sagome/basco": [
+1058,
+836
+],
+"sagome/calcio": [
+1061,
+749
+],
+"sagome/cavallo": [
+860,
+1066
+],
+"sagome/chapeau": [
+1064,
+919
+],
+"sagome/davide-isai-fontani": [
+672,
+1064
+],
+"sagome/gen": [
+1064,
+1048
+],
+"sagome/gen-scuola": [
+1070,
+793
+],
+"sagome/giacomo-liva": [
+669,
+1067
+],
+"sagome/immaginando-utoya": [
+694,
+1062
+],
+"sagome/invento": [
+1018,
+1064
+],
+"sagome/isabella-covelli": [
+667,
+1062
+],
+"sagome/mani": [
+1020,
+1065
+],
+"sagome/manila-tunesi": [
+687,
+1064
+],
+"sagome/masciarone": [
+908,
+878
+],
+"sagome/myriam-nissim": [
+846,
+1067
+],
+"sagome/open-the-windows": [
+741,
+1061
+],
+"sagome/tira": [
+1060,
+795
+],
+"sagome/torre": [
+711,
+1065
+],
+"sagome/velo": [
+928,
+1067
+],
+"sagome/veronica-solari": [
+649,
+1065
+]
+}

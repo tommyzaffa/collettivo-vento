@@ -1,0 +1,42 @@
+{
+  "titolo": "Collettivo Vento - teatro, ricerca, creazione",
+  "descrizione": "Collettivo Vento è un gruppo indipendente di creazione e ricerca teatrale. Nasce nel 2023 dall’unione di sette giovani artistə che si incontrano a Bologna e scelgono di lavorare insieme in maniera orizzontale.",
+  "email": "collettivovento10@gmail.com",
+  "telefono": "+39 346 789 0737",
+  "instagram": "https://www.instagram.com/collettivo__vento/",
+  "instagram_nome": "@collettivo__vento",
+  "font": "rosario",
+  "bozza": true,
+  "schede_online": false,
+  "home": {
+    "intro": "Collettivo Vento è un gruppo di ricerca e creazione teatrale.",
+    "parole": "Spettacoli, esplorazione, ricerca, creazione, formazione.",
+    "domanda": "Dove ci porta il vento?",
+    "manifesto": ["Creare insieme,", "con poco,", "ovunque."],
+    "manifesto_testo": "Riportando al centro il corpo, la parola e le relazioni. Un teatro che diventi un altrove resistente, dove l’utopia possa essere costruita giorno per giorno."
+  },
+  "chi_siamo": [
+    "Collettivo Vento è un gruppo indipendente di creazione e ricerca teatrale. Nasce nel 2023 dall’unione di sette giovani artistə, tuttə diplomatə tra la Scuola di Teatro Alessandra Galante Garrone di Bologna, la Fontainebleau School of Acting (Fonact) e l’Accademia Nazionale d’Arte Drammatica Silvio D’Amico, che si incontrano a Bologna e scelgono di lavorare insieme in maniera orizzontale. Non si definiscono soltanto attrici e attori, ma anche creatrici e creatori, riconoscendosi come autrici e autori del proprio lavoro e facendo della creazione collettiva un principio fondante della propria ricerca.",
+    "Credono in un teatro politico, che interroga la realtà che ci circonda, prende parte a una riflessione continua sul contemporaneo e rimane in ascolto delle necessità. Un teatro umano e dialogante, che non si chiude in sé stesso, ma si muove tra teatri, città, spazi sociali, scolastici e paesaggi naturali, cercando nell’incontro con il pubblico un senso di comunità da abitare e risvegliare. Sognano un teatro che diventi un altrove resistente, dove l’utopia possa essere costruita giorno per giorno.",
+    "La ricerca collettiva attraversa diversi linguaggi del teatro contemporaneo: dal teatro fisico alla narrazione, dalla clownerie alla prosa, alla danza, con una cifra stilistica comune: creare insieme, con poco, ovunque, riportando al centro il corpo, la parola e le relazioni. Finora hanno lavorato a progetti in formazioni artistiche più piccole, per favorire i processi di creazione, mantenendo sempre uno sguardo collettivo direzionante e nutriente.",
+    "Fin dalla sua nascita, il collettivo ha scelto di rivolgere la propria attenzione e ricerca anche all’infanzia e all’adolescenza, con l’obiettivo di portare avanti un teatro per l’infanzia radicale e sovversivo, che non vuole insegnare, ma ascoltare, scuotere e lasciarsi sorprendere.",
+    "Attualmente il collettivo ha all’attivo due spettacoli per l’infanzia (“Cantastorie” e “InVento”), uno spettacolo di teatro ragazzi (“Gen-?”), due spettacoli di narrazione (“Immaginando Utøya” e “Masciarone”), uno spettacolo di clownerie (“Chapeau”) e un monologo (“Open the Windows”). Accanto al lavoro per la scena, il collettivo porta avanti attività laboratoriali di diversa natura, rivolte a tutte le fasce d’età.",
+    "Dal 2025 Collettivo Vento è associato alla storica associazione bolognese “Selene Centro Studi Ekodanza”, con sede nel centro culturale Paleotto 11, ai margini di Bologna. L’associazione da trent’anni lavora capillarmente sul territorio bolognese e, tra le diverse attività, si occupa di promozione delle arti performative e sostegno a giovani artistə."
+  ],
+  "spettacoli": [
+    "Teatro fisico, narrazione, clownerie, prosa, danza: la nostra produzione mescola i linguaggi e si lascia attraversare dai luoghi che incontra, che siano un teatro, una piazza, una scuola o un prato.",
+    "Tutti gli spettacoli sono autoprodotti: nascono da piccole formazioni e crescono con l’aiuto e il sostegno di alleanze e realtà diverse a seconda del progetto."
+  ],
+  "infanzia_citazione": "Sviluppiamo la creatività di tutti, perché il mondo cambi. Non la creatività di pochi, non come talento speciale. La creatività di tutti, come condizione umana da coltivare insieme.",
+  "infanzia": [
+    "La nostra ricerca con l’infanzia e con l’adolescenza coltiva un teatro che opera di contrasto rispetto a ciò che viene sistematicamente proposto dalla società: non vogliamo che anche la scena diventi luogo di semplificazione, un acceleratore di processi, un semplice fornitore di risposte o insegnamenti.",
+    "Nel nostro lavoro difendiamo un’arte per l’infanzia capace, con pochi e semplici elementi, di trasformare il reale, aprirsi a immaginari nuovi, riscoprire il gusto del gioco e dell’attesa. Lasciarsi sorprendere, per noi, significa accogliere gli inciampi e i limiti di noi adulti di fronte alla sconfinatezza di bambini e ragazzi che, con la loro presenza, sovvertono le nostre visioni e immaginazioni."
+  ],
+  "laboratori": [
+    "Nei nostri laboratori e con le nostre formazioni vogliamo costruire contesti e spazi in cui, attraverso pratiche e giochi, coltivare l’immaginazione e la creatività di tutti e di tutte, partendo dal corpo in movimento e dalla parola come strumenti creativi e poetici. Le attività proposte sono di carattere non performativo e non hanno lo scopo di insegnare tecniche.",
+    "Valorizziamo la singolarità di ogni persona e crediamo nella collettività come generatrice di possibilità. Ci rivolgiamo a contesti e fasce d’età diverse: bambini e bambine, scuole, giovani e adulti, associazioni, gruppi e team di lavoro."
+  ],
+  "appuntamenti": "Il vento non sta mai fermo, e noi nemmeno. Qui trovi le date dei nostri prossimi spettacoli, laboratori e incontri: vieni a trovarci.",
+  "newsletter": "Iscriviti alla nostra newsletter, mensile e stagionale allo stesso tempo (perché sì, le contraddizioni possono stare insieme). Ogni mese un tema stagionale ti porterà pensieri, disegni, fumetti, poesie, suggestioni, insieme al calendario dei nostri appuntamenti.",
+  "contatti": "Se sei interessat* al nostro lavoro, hai qualche domanda o semplicemente vuoi scambiare due parole, scrivici o chiamaci. Noi saremo felici di risponderti."
+}
