@@ -1,16 +1,4 @@
 /* Collettivo Vento */
-@font-face{font-family:Rosario;src:url(../fonts/Rosario-bold.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Rosario;src:url(../fonts/Rosario-boldItalic.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap}
-@font-face{font-family:Rosario;src:url(../fonts/Rosario-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Plus Jakarta Sans";src:url(../fonts/PlusJakartaSans-regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Plus Jakarta Sans";src:url(../fonts/PlusJakartaSans-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Plus Jakarta Sans";src:url(../fonts/PlusJakartaSans-bold.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Alegreya;src:url(../fonts/Alegreya-bold.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Alegreya;src:url(../fonts/Alegreya-boldItalic.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap}
-@font-face{font-family:Alegreya;src:url(../fonts/Alegreya-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Alegreya Sans";src:url(../fonts/AlegreyaSans-regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Alegreya Sans";src:url(../fonts/AlegreyaSans-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Alegreya Sans";src:url(../fonts/AlegreyaSans-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Bitter;src:url(../fonts/Bitter-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Bitter;src:url(../fonts/Bitter-boldItalic.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap}
 @font-face{font-family:Bitter;src:url(../fonts/Bitter-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
@@ -21,24 +9,21 @@
 :root{
   --inchiostro:#111;--bianco:#fff;--grigio:#5b5f66;
   --rosso:#e8402a;--giallo:#ffc21f;--blu:#2f49d8;--cielo:#2bb5e6;--arancio:#ff8a1f;--prato:#d3ea7c;
-  --tit:Rosario,Georgia,serif;--tes:"Plus Jakarta Sans",system-ui,sans-serif;
-  --stretto:-.035em;--k:1;
+  --tit:Bitter,Georgia,serif;--tes:"Source Sans 3",system-ui,sans-serif;
+  --stretto:-.045em;--k:.9;
   --m:clamp(18px,3.4vw,60px);
   --aria:clamp(90px,15vw,230px);
   --colpo:cubic-bezier(.2,1.35,.4,1);--scivola:cubic-bezier(.2,.8,.2,1);
   --striscia:polygon(0 7%,38% 0,100% 5%,98.6% 52%,100% 96%,55% 100%,1.2% 94%,.4% 50%);
 }
-[data-font=alegreya]{--tit:Alegreya,Georgia,serif;--tes:"Alegreya Sans",system-ui,sans-serif;--k:1}
-[data-font=bitter]{--tit:Bitter,Georgia,serif;--tes:"Source Sans 3",system-ui,sans-serif;--stretto:-.045em;--k:.9}
 
 *,*::before,*::after{box-sizing:border-box;margin:0}
 html{background:var(--bianco);scrollbar-width:none;-webkit-text-size-adjust:100%;overflow-x:clip}
 html::-webkit-scrollbar,body::-webkit-scrollbar,.filo-scorri::-webkit-scrollbar,#menu::-webkit-scrollbar{display:none}
 body{font:400 clamp(1rem,.94rem + .28vw,1.2rem)/1.62 var(--tes);color:var(--inchiostro);overflow-x:clip;-webkit-font-smoothing:antialiased}
-[data-font=alegreya] body{font-size:clamp(1.12rem,1.04rem + .32vw,1.36rem);line-height:1.5}
 img,svg{display:block;max-width:100%;height:auto}
 ul{list-style:none;padding:0}
-h1,h2,h3{font-family:var(--tit);font-weight:700;line-height:.9;letter-spacing:var(--stretto);text-wrap:balance}
+h1,h2,h3{font-family:var(--tit);font-weight:700;line-height:.9;letter-spacing:var(--stretto);word-spacing:.11em;text-wrap:balance}
 a{color:inherit;text-decoration-thickness:.09em;text-underline-offset:.2em}
 main a:not([class]):hover,.fondo-griglia a:hover{text-decoration-style:wavy}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -78,7 +63,6 @@ main{position:relative;z-index:1}
   .bordo{display:block;position:fixed;z-index:30;left:0;right:0;height:6px;background-color:#fff;pointer-events:none}
   .bordo.su{top:0}.bordo.giu{bottom:0}
   .sul-palco:not(.menu-aperto) .bordo.giu{display:none}
-  html .prova-font{bottom:12px;border-bottom:2px solid}
 }
 
 /* ---------------------------------------------------------------- testata */
@@ -132,7 +116,7 @@ main{position:relative;z-index:1}
 .apertura{position:absolute;inset:auto var(--m) calc(clamp(20px,3.6vh,44px) + 100lvh - 100svh + var(--giunta));will-change:transform,opacity;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;pointer-events:none}
 .apertura>*{pointer-events:auto}
 .apertura.via{visibility:hidden}
-.domanda{font:italic 700 calc(clamp(2.5rem,5.6vw,6.4rem)*var(--k))/.88 var(--tit);letter-spacing:var(--stretto);max-width:7.2em}
+.domanda{font:italic 700 calc(clamp(2.5rem,5.6vw,6.4rem)*var(--k))/.88 var(--tit);letter-spacing:var(--stretto);word-spacing:.11em;max-width:7.2em}
 .apertura-testo{max-width:19.5em;display:grid;gap:16px;justify-items:start}
 .soffio{display:inline-flex;gap:.7em;align-items:center;font-weight:700;padding:.55em 0;border-bottom:3px solid}
 .soffio svg{width:38px;transition:transform .5s var(--colpo)}
@@ -261,7 +245,7 @@ figcaption,.crediti-foto{color:var(--grigio);font-size:.92rem;position:relative}
 .due-venti{display:grid;grid-template-columns:1fr 1fr}
 .due-venti a{background:var(--c);padding:clamp(34px,6vw,100px) var(--m);text-decoration:none;display:grid;gap:8px;transition:padding .5s var(--scivola)}
 .due-venti a+a{text-align:right}
-.due-venti b{font:700 calc(clamp(1.9rem,6vw,7rem)*var(--k))/.9 var(--tit);letter-spacing:var(--stretto)}
+.due-venti b{font:700 calc(clamp(1.9rem,6vw,7rem)*var(--k))/.9 var(--tit);letter-spacing:var(--stretto);word-spacing:.11em}
 .due-venti a[style*="2f49d8"],.prossimo[style*="2f49d8"]{color:#fff}
 
 /* ---------------------------------------------------------------- spettacoli */
@@ -274,7 +258,7 @@ figcaption,.crediti-foto{color:var(--grigio);font-size:.92rem;position:relative}
 .locandina-foto{grid-area:1/1/2/9;display:block;overflow:hidden;background:var(--c);transition:rotate .6s var(--colpo)}
 .locandina-foto img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform 1s var(--scivola)}
 .locandina-testo{grid-area:1/7/2/13;position:relative;z-index:2;display:grid;gap:10px;justify-items:start;padding-bottom:3vw}
-.locandina-testo b{font:700 calc(clamp(2.9rem,8.2vw,10rem)*var(--k))/.82 var(--tit);letter-spacing:var(--stretto)}
+.locandina-testo b{font:700 calc(clamp(2.9rem,8.2vw,10rem)*var(--k))/.82 var(--tit);letter-spacing:var(--stretto);word-spacing:.11em}
 .locandina-testo small{font-size:1rem;font-weight:700;background:var(--c);padding:.45em 1em .5em;clip-path:var(--striscia)}
 .locandina-testo i{font:italic 400 clamp(1.2rem,2.1vw,2.1rem)/1.1 var(--tit);background:#fff;padding:.2em .5em;margin-left:-.5em}
 .locandina-testo .l{text-shadow:0 0 1px #fff}
@@ -299,7 +283,7 @@ aside p{margin-top:1.4em}
 .stampa p{font:italic 400 clamp(1.3rem,1.9vw,2rem)/1.28 var(--tit)}
 .stampa footer{margin-top:1em;color:var(--grigio)}
 .prossimo{position:relative;display:grid;gap:10px;align-content:center;min-height:62vh;background:var(--c);padding:60px var(--m);text-decoration:none;overflow:clip}
-.prossimo b{font:700 calc(clamp(3.2rem,11.4vw,13.5rem)*var(--k))/.84 var(--tit);letter-spacing:var(--stretto);position:relative;z-index:2;max-width:min(9em,62vw)}
+.prossimo b{font:700 calc(clamp(3.2rem,11.4vw,13.5rem)*var(--k))/.84 var(--tit);letter-spacing:var(--stretto);word-spacing:.11em;position:relative;z-index:2;max-width:min(9em,62vw)}
 .prossimo .sagoma{position:absolute;right:4vw;bottom:9%;height:80%;width:auto;max-width:34vw;object-fit:contain;object-position:50% 100%;transition:transform .7s var(--colpo);transform-origin:50% 100%}
 .prossimo:hover .sagoma{transform:rotate(-4deg) translateY(-3%)}
 .prossimo+*{margin-top:0}
@@ -335,7 +319,7 @@ li:nth-child(even)>.gioco-riga .gioco-figura{order:2}
 .gioco-riga:hover .pala-sola{transform:rotate(84deg)}
 .gioco-riga:hover .sagoma{transform:rotate(-3deg) translateY(-2%)}
 .gioco-testo{display:grid;gap:18px}
-.gioco-testo b{font:700 calc(clamp(2.8rem,7.2vw,8.6rem)*var(--k))/.86 var(--tit);letter-spacing:var(--stretto)}
+.gioco-testo b{font:700 calc(clamp(2.8rem,7.2vw,8.6rem)*var(--k))/.86 var(--tit);letter-spacing:var(--stretto);word-spacing:.11em}
 .lab-lista{padding:clamp(20px,3vw,50px) var(--m) var(--aria);display:grid;gap:clamp(60px,8vw,130px)}
 .lab-riga{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:center;text-decoration:none}
 li:nth-child(even)>.lab-riga .lab-figura{order:2}
@@ -344,7 +328,7 @@ li:nth-child(even)>.lab-riga .lab-figura{order:2}
 .lab-figura img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1s var(--scivola)}
 .lab-riga:hover img{transform:scale(1.04)}
 .lab-testo{display:grid;gap:14px}
-.lab-testo b{font:700 calc(clamp(2.3rem,5.3vw,6.2rem)*var(--k))/.88 var(--tit);letter-spacing:var(--stretto)}
+.lab-testo b{font:700 calc(clamp(2.3rem,5.3vw,6.2rem)*var(--k))/.88 var(--tit);letter-spacing:var(--stretto);word-spacing:.11em}
 .lab-testo small{color:var(--grigio);font-size:1rem}
 .disegno{width:100%;overflow:visible}
 .giambi text{font:italic 700 47px var(--tit);letter-spacing:-.02em}
@@ -372,7 +356,7 @@ li:nth-child(even)>.lab-riga .lab-figura{order:2}
 .sipario-fondo{position:relative;z-index:1;background:var(--blu);color:#fff;padding:clamp(70px,10vw,170px) var(--m) 34px;overflow:clip}
 .orlo{position:absolute;inset:0;background:repeating-linear-gradient(94deg,rgba(255,255,255,0) 0 3.2vw,rgba(255,255,255,.075) 5vw,rgba(8,14,90,.2) 7.4vw,rgba(255,255,255,0) 9.6vw);pointer-events:none}
 .sipario-fondo>*{position:relative}.sipario-fondo>.orlo{position:absolute}
-.fondo-domanda{font:italic 700 calc(clamp(3.1rem,12.4vw,15rem)*var(--k))/.84 var(--tit);letter-spacing:var(--stretto)}
+.fondo-domanda{font:italic 700 calc(clamp(3.1rem,12.4vw,15rem)*var(--k))/.84 var(--tit);letter-spacing:var(--stretto);word-spacing:.11em}
 .fondo-griglia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:34px 40px;margin:clamp(50px,8vw,130px) 0 clamp(40px,5vw,80px)}
 .fondo-griglia .grande{display:table;font:700 clamp(1.25rem,1.75vw,1.8rem)/1.35 var(--tit);font-variant-numeric:lining-nums;letter-spacing:-.015em}
 .fondo-note{font-size:.95rem}
@@ -392,10 +376,6 @@ dialog::backdrop{background:#fff}
 .proiezione iframe{width:min(92vw,calc(80dvh*16/9));aspect-ratio:16/9;border:0;display:block}
 .proiezione .chiudi{background:#fff;color:#111}
 
-.prova-font{position:fixed;z-index:19;right:var(--m);bottom:0;display:flex;align-items:center;gap:2px;background:#fff;padding:6px 12px 8px;font-size:.86rem;border:2px solid;border-bottom:0;opacity:0;pointer-events:none;transition:opacity .3s}
-.oltre .prova-font,.interna .prova-font{opacity:1;pointer-events:auto}
-.prova-font button{font-weight:700;font-size:1.2rem;line-height:1;padding:7px 9px}
-.prova-font button[aria-pressed=true]{background:var(--giallo)}
 
 .testa.bassa{min-height:0;padding-bottom:20px}
 .bassa .testa-figura{height:min(60svh,44vw)}
@@ -452,7 +432,6 @@ dialog::backdrop{background:#fff}
   .lente figure{grid-column:1/-1;grid-row:1;height:calc(100dvh - 190px)}
   .lente img{max-height:calc(100dvh - 190px)}
   .lente .succ{justify-self:end}
-  .prova-font span{display:none}
 }
 /* il palco su telefoni e tablet in verticale */
 @media (max-width:760px),(max-aspect-ratio:9/10){

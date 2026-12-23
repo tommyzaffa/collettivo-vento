@@ -48,8 +48,7 @@ Poi aprire http://localhost:8123.
 
 In `content/sito.json`:
 
-- `"font"`: `rosario`, `alegreya` oppure `bitter`
-- `"bozza": false` toglie il selettore dei font e il blocco ai motori di ricerca (`noindex`)
+- `"bozza": false` toglie il blocco ai motori di ricerca (`noindex`)
 
 ## Schede in PDF
 

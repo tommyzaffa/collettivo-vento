@@ -59,11 +59,8 @@ def pagina(nome, titolo, corpo, sez='', desc=None, colore='#ffffff'):
     t = S['titolo'] if nome == 'index' else f'{titolo} - Collettivo Vento'
     desc = desc or S['descrizione']
     desc = desc if len(desc) < 165 else desc[:160].rsplit(' ', 1)[0] + '...'
-    prova = ''
-    if S.get('bozza'):
-        prova = '<div class="prova-font" role="group" aria-label="Prova i caratteri"><span>Prova i font</span>' + ''.join(f'<button type="button" data-font="{k}" style="font-family:{f}" aria-label="{n}" title="{n}">Aa</button>' for k, f, n in (('rosario', 'Rosario', 'Rosario + Plus Jakarta'), ('alegreya', 'Alegreya', 'Alegreya + Alegreya Sans'), ('bitter', 'Bitter', 'Bitter + Source Sans 3'))) + '</div>'
     out = f'''<!DOCTYPE html>
-<html lang="it" data-font="{S['font']}">
+<html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -75,9 +72,9 @@ def pagina(nome, titolo, corpo, sez='', desc=None, colore='#ffffff'):
 <meta property="og:locale" content="it_IT">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/Rosario-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Bitter-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css?v={V}">
-<script>document.documentElement.classList.add('js');try{{var f=localStorage.getItem('font');if(f)document.documentElement.dataset.font=f}}catch(_){{}}</script>
+<script>document.documentElement.classList.add('js');</script>
 <script src="js/app.js?v={V}" defer></script>
 </head>
 <body>
@@ -105,7 +102,6 @@ def pagina(nome, titolo, corpo, sez='', desc=None, colore='#ffffff'):
 <canvas class="sipario" data-colori="{','.join(COLORI)}" aria-hidden="true"></canvas>
 <dialog class="lente" aria-label="Foto ingrandita"><button class="chiudi" type="button">Chiudi</button><button class="prec" type="button" aria-label="Foto precedente">&larr;</button><figure><img alt=""></figure><button class="succ" type="button" aria-label="Foto successiva">&rarr;</button></dialog>
 <dialog class="proiezione" aria-label="Video"><button class="chiudi" type="button">Chiudi</button><div></div></dialog>
-{prova}
 </body>
 </html>
 '''

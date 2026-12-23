@@ -198,7 +198,7 @@
       misura,
       frame(dt, t) {
         const y = scrollY - m.top, meta = y / m.H;
-        html.classList.toggle('oltre', meta > .8); html.classList.toggle('sul-palco', meta < TOT);
+        html.classList.toggle('sul-palco', meta < TOT);
         if (!visibile) { pos = null; aria.base = 0; return; }
         // mentre si scorre segue il dito; appena ci si ferma si assesta sulla scena piu' vicina, cosi' nessuno resta a meta' del bordo
         const dove = S.scorre ? meta : riposo(meta); presa = S.scorre ? Math.min(10.5, presa + dt * 26) : Math.max(4.2, presa - dt * 40);
@@ -241,7 +241,7 @@
         });
         scegli(A > .8 && U < .05 ? Math.round(q) : -1);
       },
-      via() { oss.disconnect(); mic.via(); V.tenuto = false; removeEventListener('pointerup', lascia); removeEventListener('pointercancel', lascia); aria.base = 0; html.classList.remove('oltre', 'sul-palco'); }
+      via() { oss.disconnect(); mic.via(); V.tenuto = false; removeEventListener('pointerup', lascia); removeEventListener('pointercancel', lascia); aria.base = 0; html.classList.remove('sul-palco'); }
     };
   }
 
@@ -374,8 +374,7 @@
   const cambi = new ResizeObserver(() => rimisura());
   const giraLogo = $('.testata-logo .gira');
   function accendi() {
-    const main = $('main'), casa = main.dataset.pagina === 'index';
-    html.classList.toggle('interna', !casa);
+    const main = $('main');
     const mappa = new Map();
     occhio = new IntersectionObserver(r => r.forEach(x => { const l = mappa.get(x.target); l.visibile = x.isIntersecting; if (x.isIntersecting && !l.dentro && !l.mano) l.entra((+x.target.dataset.ritardo || 0) / 1000); }), { rootMargin: '0px 0px -8% 0px' });
     $$('.soffia').forEach(el => {
@@ -493,7 +492,7 @@
   $('.succ', lente).addEventListener('click', () => mostra(quale + 1));
   lente.addEventListener('keydown', e => { if (e.key === 'ArrowRight') mostra(quale + 1); if (e.key === 'ArrowLeft') mostra(quale - 1, -1); });
 
-  /* ------------------------------------------------------------ clic, modulo, font */
+  /* ------------------------------------------------------------ clic e modulo */
   document.addEventListener('click', e => {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const f = e.target.closest('[data-foto]');
@@ -516,9 +515,6 @@
     const c = `Ciao! Vorrei iscrivermi alla newsletter con questo indirizzo: ${m.email.value}`;
     location.href = `mailto:${m.dataset.email}?subject=${encodeURIComponent('Iscrizione alla newsletter')}&body=${encodeURIComponent(c)}`; V.soffia(2);
   });
-  const segnaFont = () => $$('.prova-font button').forEach(b => b.setAttribute('aria-pressed', b.dataset.font === html.dataset.font));
-  $$('.prova-font button').forEach(b => b.addEventListener('click', () => { html.dataset.font = b.dataset.font; try { localStorage.setItem('font', b.dataset.font); } catch (_) { } segnaFont(); V.soffia(1.3); setTimeout(() => moduli.forEach(m => m.misura && m.misura()), 300); }));
-  segnaFont();
 
   /* ------------------------------------------------------------ avvio */
   let tr; const rimisura = () => { clearTimeout(tr); tr = setTimeout(() => { if (tela.offsetWidth !== aria.w || Math.abs(tela.offsetHeight - aria.h) > 4) misuraTela(); moduli.forEach(m => m.misura && m.misura()); Bordi.misura(); }, 120); };
