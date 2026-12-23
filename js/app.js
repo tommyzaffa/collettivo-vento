@@ -79,6 +79,8 @@
   /* ------------------------------------------------------------ lettere
      entrata e uscita le esegue il compositore del browser: restano fluide anche mentre si scorre */
   const MOLLA = window.CSS && CSS.supports('transition-timing-function', 'linear(0, 1)') ? 'linear(0, .2 8%, .6 18%, .92 28%, 1.06 38%, 1.07 46%, 1.02 60%, .996 76%, 1)' : 'cubic-bezier(.2,1.3,.4,1)';
+  // i titoli aspettano il loro carattere: altrimenti comparirebbero due volte, prima con quello di riserva
+  const caratteri = Promise.race([Promise.all(['700 1em Bitter', 'italic 700 1em Bitter'].map(f => document.fonts ? document.fonts.load(f).catch(() => 0) : 0)), new Promise(r => setTimeout(r, 1500))]);
   class Lettere {
     constructor(el) {
       this.el = el; this.l = []; this.anim = []; this.dentro = this.visibile = this.sveglio = false; this.q = !!el.closest('.quieto');
@@ -354,16 +356,27 @@
 
   /* ------------------------------------------------------------ bordi dello schermo: prendono il colore della sezione che toccano */
   const Bordi = {
-    su: $('.bordo.su'), giu: $('.bordo.giu'), meta: $('meta[name=theme-color]'), zone: [],
+    su: $('.bordo.su'), giu: $('.bordo.giu'), vento: $('#vento'), meta: $('meta[name=theme-color]'), zone: [], fine: 0, prima: 0,
     misura() {
       const tinta = el => [null, '::before'].map(p => getComputedStyle(el, p).backgroundColor).find(c => c && c !== 'rgba(0, 0, 0, 0)');
-      this.zone = $$('.testa,.prato,.citazione-prato,.lab-testa,.prossimo,.sipario-fondo').map(el => { const b = el.getBoundingClientRect(); return [b.top + scrollY, b.bottom + scrollY, tinta(el)]; }).filter(z => z[2]);
+      this.fine = html.scrollHeight;
+      // il footer vale anche oltre la fine della pagina: li' Safari rimbalza
+      this.zone = $$('.testa,.prato,.citazione-prato,.lab-testa,.prossimo,.sipario-fondo').map(el => { const b = el.getBoundingClientRect(); return [b.top + scrollY, el.matches('.sipario-fondo') ? 1e7 : b.bottom + scrollY, tinta(el)]; }).filter(z => z[2]);
     },
     a(y) { const z = this.zone.find(z => y >= z[0] && y < z[1]); return z ? z[2] : '#fff'; },
     frame() {
-      const y = S.ultimo, c = testata.classList, aperto = html.classList.contains('menu-aperto') && innerWidth < 500, s = aperto ? '#ffc21f' : c.contains('piena') && !c.contains('su') ? '#fff' : this.a(Math.max(0, y) + 3), g = aperto ? '#ffc21f' : this.a(y + innerHeight - 3);
+      const y = S.ultimo, h = innerHeight, c = testata.classList, menu = html.classList.contains('menu-aperto') && innerWidth < 500 && '#ffc21f';
+      // Safari sfuma ogni cambio in un decimo di secondo: si parte prima, tanto piu' quanto si scorre veloci
+      const avanti = Math.max(-h * .7, Math.min(h * .7, (y - this.prima) * 6)); this.prima = y;
+      const cima = this.a(Math.max(0, y + avanti) + 3), s = menu || (c.contains('piena') && !c.contains('su') ? '#fff' : cima), g = menu || this.a(y + h - 3 + avanti);
       if (s !== this.cs) { this.su = this.tingi(this.su, this.cs = s); this.meta.content = s; }
       if (g !== this.cg) this.giu = this.tingi(this.giu, this.cg = g);
+      // il colore del documento si vede solo nei rimbalzi: in fondo e' quello del footer, in cima quello della testa
+      const sotto = y + h > this.fine - h ? this.a(1e6) : y < 60 ? cima : '#fff';
+      if (sotto !== this.cr) html.style.backgroundColor = this.cr = sotto;
+      // il vento si ferma dove comincia il footer: altrimenti si vedrebbe nel rimbalzo
+      const piede = this.zone[this.zone.length - 1][0] - y, taglio = piede < h ? `inset(0 0 calc(100% - ${Math.max(0, piede).toFixed(0)}px) 0)` : '';
+      if (taglio !== this.ct) this.vento.style.clipPath = this.ct = taglio;
     },
     // Safari legge il colore una volta sola per elemento: per cambiarlo serve una striscia nuova
     tingi(vecchia, c) { const n = vecchia.cloneNode(); n.style.backgroundColor = c; vecchia.replaceWith(n); return n; }
@@ -377,9 +390,10 @@
     const main = $('main');
     const mappa = new Map();
     occhio = new IntersectionObserver(r => r.forEach(x => { const l = mappa.get(x.target); l.visibile = x.isIntersecting; if (x.isIntersecting && !l.dentro && !l.mano) l.entra((+x.target.dataset.ritardo || 0) / 1000); }), { rootMargin: '0px 0px -8% 0px' });
+    const o = occhio;
     $$('.soffia').forEach(el => {
       let l = el._l; if (!l) { l = el._l = new Lettere(el); }
-      l.mano = !!el.closest('.titoli'); mappa.set(el, l); scritte.push(l); if (!l.mano) occhio.observe(el);
+      l.mano = !!el.closest('.titoli'); mappa.set(el, l); scritte.push(l); if (!l.mano) caratteri.then(() => o === occhio && o.observe(el));
     });
     const palco = $('.palco', main);
     if (palco) moduli.push(Palco(palco, mappa));
@@ -442,7 +456,8 @@
       $$('.menu>li>a').forEach(a => att && a.dataset.sez === att.dataset.sez ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
       const anc = dest.hash && document.getElementById(dest.hash.slice(1));
       scrollTo({ top: indietro ? (history.state && history.state.y) || 0 : anc ? anc.getBoundingClientRect().top + scrollY : 0, behavior: 'instant' });
-      testata.classList.remove('su'); $('.fondo-domanda')._l.dentro = false;
+      testata.classList.remove('su'); const fd = $('.fondo-domanda'); fd._l.ferma(); fd._l.dentro = false; fd.classList.remove('pronta'); // riparte nascosta, come alla prima visita
+     
       accendi();
       nuovo.tabIndex = -1; nuovo.style.outline = 'none'; nuovo.focus({ preventScroll: true });
       blocca(false);

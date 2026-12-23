@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Genera le pagine HTML del sito a partire da content/*.json.
    Uso: python3 tools/build_pages.py   (dopo ogni modifica ai testi o alle date)"""
-import datetime, html, json, math, pathlib, sys
+import datetime, html, json, math, pathlib, re, sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import girandola as g
@@ -73,6 +73,8 @@ def pagina(nome, titolo, corpo, sez='', desc=None, colore='#ffffff'):
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/Bitter-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Bitter-boldItalic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/SourceSans3-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css?v={V}">
 <script>document.documentElement.classList.add('js');</script>
 <script src="js/app.js?v={V}" defer></script>
@@ -96,7 +98,10 @@ def pagina(nome, titolo, corpo, sez='', desc=None, colore='#ffffff'):
     <div><p>Seguici</p><a class="grande" href="{S['instagram']}" target="_blank" rel="noopener">{S['instagram_nome']}</a></div>
     <div><p>Ogni mese un tema stagionale</p><a class="grande" href="newsletter.html">Iscriviti alla newsletter</a></div>
   </div>
-  <p class="fondo-note">Collettivo Vento, Bologna. Associato a Selene Centro Studi Ekodanza, Paleotto 11.</p>
+  <div class="fondo-note">
+    <p>Collettivo Vento, Bologna. Associato a Selene Centro Studi Ekodanza, Paleotto 11.</p>
+    <ul><li><a href="privacy.html">Privacy</a></li><li><a href="termini.html">Termini e condizioni</a></li><li><a href="https://tommyzaffa.com" target="_blank" rel="noopener">Sito di Thomas Zaffalon</a></li></ul>
+  </div>
 </footer>
 <i class="bordo su" aria-hidden="true"></i><i class="bordo giu" aria-hidden="true"></i>
 <canvas class="sipario" data-colori="{','.join(COLORI)}" aria-hidden="true"></canvas>
@@ -342,10 +347,24 @@ def altre():
     pagina('contatti', 'Contatti', testa('Contatti', f'''<div class="intro"><p>{e(S['contatti'])}</p></div>
 <p class="recapiti"><a href="mailto:{S['email']}">{S['email'].replace('@', '<wbr>@')}</a><a href="tel:{S['telefono'].replace(' ', '')}">{S['telefono']}</a><a href="{S['instagram']}" target="_blank" rel="noopener">{S['instagram_nome']}</a></p>''', 'velo', '#e8402a', 1), 'contatti', S['contatti'])
     pagina('newsletter', 'Newsletter', testa('Newsletter', f'''<div class="intro"><p>{e(S['newsletter'])}</p></div>
-<form class="iscrizione" data-email="{S['email']}"><label for="posta">La tua email</label><div><input id="posta" name="email" type="email" autocomplete="email" required placeholder="nome@esempio.it"><button class="striscia" type="submit">Iscriviti</button></div><p class="esito" role="status">Si apre la tua posta con la richiesta già scritta: ti basta premere invia.</p></form>''', 'basco', '#b9d93f', 3), 'newsletter', S['newsletter'])
+<form class="iscrizione" data-email="{S['email']}"><label for="posta">La tua email</label><div><input id="posta" name="email" type="email" autocomplete="email" required placeholder="nome@esempio.it"><button class="striscia" type="submit">Iscriviti</button></div><p class="esito" role="status">Si apre la tua posta con la richiesta già scritta: ti basta premere invia.</p><p>Usiamo il tuo indirizzo solo per la newsletter: i dettagli sono nella pagina <a href="privacy.html">Privacy</a>.</p></form>''', 'basco', '#b9d93f', 3), 'newsletter', S['newsletter'])
     pagina('404', 'Pagina non trovata', testa('Volata via', '<div class="intro"><p>Il vento ha portato altrove questa pagina.</p><p><a class="striscia" href="index.html">Torna all’inizio</a></p></div>', 'cavallo', '#ffc21f', 0))
 
-home(); chi_siamo(); membri(); spettacoli(); infanzia(); laboratori(); appuntamenti(); altre()
+def con_link(t):
+    """testo con i link scritti [cosi'](indirizzo)"""
+    def link(m):
+        fuori = ' target="_blank" rel="noopener"' if m[2].startswith('http') else ''
+        return f'<a href="{m[2]}"{fuori}>{m[1]}</a>'
+    return re.sub(r'\[([^\]]+)\]\(([^)]+)\)', link, e(t))
+
+def legale():
+    L = dati('legale')
+    for nome in ('privacy', 'termini'):
+        p = L[nome]
+        voci = ''.join(f'<section><h2>{e(t)}</h2><div>{"".join(f"<p>{con_link(x)}</p>" for x in righe)}</div></section>' for t, righe in p['sezioni'])
+        pagina(nome, p['titolo'], testa(p['titolo'], f'<div class="intro"><p>{e(p["intro"])}</p></div>', cls='bassa') + f'<div class="legale">{voci}<p class="data">Aggiornato il {L["aggiornato"]}.</p></div>', '', p['intro'])
+
+home(); chi_siamo(); membri(); spettacoli(); infanzia(); laboratori(); appuntamenti(); altre(); legale()
 for o in SPET: opera(o, SPET, 'spettacoli')
 for o in INF: opera(o, INF, 'infanzia-adolescenza')
 (R / 'favicon.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 170 660 640"><style>.carta{{fill:#fff}}</style>{g.pale(COLORI)}{g.inchiostro("girandola")}</svg>')

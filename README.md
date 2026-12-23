@@ -11,6 +11,7 @@ Sito statico: niente database, niente servizi esterni, font inclusi. I testi sta
 | Membri | `content/membri.json` |
 | Spettacoli e progetti per l'infanzia | `content/spettacoli.json` |
 | Laboratori | `content/laboratori.json` |
+| Privacy, termini e condizioni | `content/legale.json` |
 
 Dopo ogni modifica:
 

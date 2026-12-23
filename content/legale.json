@@ -1,0 +1,80 @@
+{
+  "aggiornato": "23 dicembre 2026",
+  "privacy": {
+    "titolo": "Privacy",
+    "intro": "Questo sito raccoglie il meno possibile: niente cookie, niente statistiche, niente pubblicità. Qui trovi quali dati passano comunque da noi e cosa ne facciamo.",
+    "sezioni": [
+      ["Chi tratta i tuoi dati", [
+        "Il titolare del trattamento è Collettivo Vento, Bologna. Per qualsiasi domanda sui tuoi dati scrivi a [collettivovento10@gmail.com](mailto:collettivovento10@gmail.com)."
+      ]],
+      ["Quando visiti il sito", [
+        "Non usiamo cookie, strumenti di statistica o sistemi che ti riconoscono da una visita all’altra. Per questo non trovi nessun avviso da accettare. Anche i caratteri e le immagini arrivano direttamente dal sito, senza passare da altri servizi.",
+        "Il sito è ospitato su GitHub Pages, un servizio di GitHub, Inc. Quando apri una pagina, GitHub registra il tuo indirizzo IP per motivi di sicurezza. Noi non vediamo questi dati. Trovi i dettagli nell’[informativa di GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)."
+      ]],
+      ["Quando ci scrivi o ci chiami", [
+        "Usiamo il tuo nome, i tuoi recapiti e quello che ci racconti solo per risponderti e per organizzare insieme spettacoli, laboratori e incontri. Li teniamo per il tempo che serve a questo e per gli eventuali obblighi di legge.",
+        "La nostra casella di posta è su Gmail, quindi i messaggi passano dai server di Google."
+      ]],
+      ["Newsletter", [
+        "Il modulo di iscrizione non salva nulla sul sito: prepara un’email nel tuo programma di posta, e sei tu a decidere se inviarla. Se la invii, usiamo il tuo indirizzo solo per mandarti la newsletter, sulla base del tuo consenso.",
+        "Puoi cancellarti quando vuoi scrivendoci: togliamo il tuo indirizzo dalla lista. Se hai meno di 14 anni, fatti iscrivere da un genitore."
+      ]],
+      ["Video", [
+        "I trailer sono su YouTube. Il lettore si carica solo quando premi il pulsante del video: da quel momento Google riceve il tuo indirizzo IP e può salvare dati sul tuo dispositivo, secondo la [sua informativa](https://policies.google.com/privacy?hl=it). Se non apri i video, YouTube non riceve niente."
+      ]],
+      ["Microfono", [
+        "Nella pagina iniziale puoi far girare la girandola soffiando nel microfono. Si attiva solo se premi il pulsante e dai il permesso. Il suono serve a misurare la forza del soffio, resta sul tuo dispositivo e non viene registrato né inviato."
+      ]],
+      ["Link ad altri siti", [
+        "Alcuni link portano a Instagram, YouTube, Canva o a testate giornalistiche. Una volta lì valgono le loro regole, non le nostre."
+      ]],
+      ["Fotografie", [
+        "Se ti riconosci in una foto e preferisci che non sia online, scrivici e la togliamo."
+      ]],
+      ["Dove vanno i dati", [
+        "Non vendiamo e non cediamo i tuoi dati a nessuno. GitHub e Google sono aziende statunitensi: i dati che passano da loro possono essere trattati fuori dall’Unione europea, con le garanzie previste dal regolamento europeo."
+      ]],
+      ["I tuoi diritti", [
+        "Il regolamento europeo sulla protezione dei dati (GDPR, articoli 15-22) ti permette di sapere quali tuoi dati abbiamo, di correggerli, cancellarli, riceverne una copia, limitarne l’uso o opporti, e di ritirare il consenso in ogni momento. Basta un’email a [collettivovento10@gmail.com](mailto:collettivovento10@gmail.com): rispondiamo entro un mese.",
+        "Se pensi che qualcosa non vada, puoi anche rivolgerti al [Garante per la protezione dei dati personali](https://www.garanteprivacy.it)."
+      ]],
+      ["Modifiche", [
+        "Se il sito cambia, aggiorniamo questa pagina e la data qui sotto."
+      ]]
+    ]
+  },
+  "termini": {
+    "titolo": "Termini e condizioni",
+    "intro": "Poche regole per usare questo sito. Navigandolo le accetti.",
+    "sezioni": [
+      ["Di chi è il sito", [
+        "Il sito è di Collettivo Vento, Bologna, e serve a far conoscere i nostri spettacoli, i laboratori e gli appuntamenti. Per contattarci scrivi a [collettivovento10@gmail.com](mailto:collettivovento10@gmail.com)."
+      ]],
+      ["Testi, foto e disegni", [
+        "I contenuti del sito appartengono a Collettivo Vento o a chi li ha realizzati, e sono protetti dal diritto d’autore. Puoi condividere i link alle pagine e citare brevi passaggi indicando la fonte.",
+        "Per ogni altro uso di testi, foto, disegni, video e schede chiedici prima il permesso. Se lavori per un teatro, un festival o un giornale e ti servono materiali, scrivici: te li mandiamo volentieri."
+      ]],
+      ["Date e informazioni", [
+        "Teniamo il sito aggiornato con cura, ma date, luoghi e orari possono cambiare e qualche errore può scapparci. Prima di metterti in viaggio, controlla con noi o con chi ospita l’evento."
+      ]],
+      ["Biglietti e iscrizioni", [
+        "Sul sito non si vende nulla e non si fanno pagamenti. Biglietti, iscrizioni ai laboratori e collaborazioni si concordano direttamente con noi o con chi organizza, alle condizioni comunicate di volta in volta."
+      ]],
+      ["Link ad altri siti", [
+        "Alcuni link portano a siti che non gestiamo noi. Non rispondiamo dei loro contenuti né di come funzionano."
+      ]],
+      ["Uso del sito", [
+        "Ti chiediamo di non usare il sito per scopi illeciti e di non provare a danneggiarlo o a bloccarlo. Cerchiamo di tenerlo sempre raggiungibile, ma non possiamo garantire che lo sia in ogni momento."
+      ]],
+      ["Dati personali", [
+        "Come trattiamo i tuoi dati è spiegato nella pagina [Privacy](privacy.html)."
+      ]],
+      ["Legge applicabile", [
+        "Questi termini seguono la legge italiana. Restano validi i diritti che la legge riconosce a chi consuma, compreso quello di rivolgersi al tribunale del proprio luogo di residenza."
+      ]],
+      ["Modifiche", [
+        "Possiamo aggiornare questi termini: vale la versione pubblicata qui, con la data qui sotto."
+      ]]
+    ]
+  }
+}
