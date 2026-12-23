@@ -222,14 +222,15 @@ def quando(d):
 def riga_data(d):
     o = TUTTO.get(d['titolo']); nome = o['titolo'] if o else d['titolo']
     t = f'<a href="{d["titolo"]}.html">{e(nome)}</a>' if o else e(nome)
+    sotto = f'<small>{e(d["citta"])}</small>' if d['luogo'] and d['citta'] else ''  # senza il nome del luogo, la citta' prende il suo posto
     return (f'<li data-fine="{d.get("fine", d["data"])}"><time datetime="{d["data"]}">{quando(d)}<small>{d["data"][:4]}</small></time><span class="cosa">{t}<small>{e(d["tipo"])}</small></span>'
-            f'<span class="dove">{e(d["luogo"])}<small>{e(d["citta"])}</small></span></li>')
+            f'<span class="dove">{e(d["luogo"] or d["citta"])}{sotto}</span></li>')
 
 def blocco_date(breve):
     oggi = datetime.date.today().isoformat()
     fut = [d for d in DATE if d.get('fine', d['data']) >= oggi]
     vuoto = f'<p class="vuoto"{" hidden" if fut else ""}>Le nuove date stanno arrivando. Intanto seguici su <a href="{S["instagram"]}" target="_blank" rel="noopener">Instagram</a> o iscriviti alla <a href="newsletter.html">newsletter</a>.</p>'
-    lista = f'<ul class="date" data-date="prossime">{"".join(riga_data(d) for d in (fut[:3] if breve else fut))}</ul>'
+    lista = f'<ul class="date" data-date="prossime">{"".join(riga_data(d) for d in fut)}</ul>'
     if breve:
         return f'<section class="date-home"><h2 class="soffia">Prossimi appuntamenti</h2>{lista}{vuoto}<p><a href="prossimi-appuntamenti.html">Tutte le date</a></p></section>'
     return lista + vuoto

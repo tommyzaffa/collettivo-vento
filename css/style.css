@@ -173,6 +173,7 @@ main{position:relative;z-index:1}
 .righe .nome{font:700 calc(clamp(1.7rem,4vw,4.2rem)*var(--k))/1 var(--tit);letter-spacing:-.03em;transition:transform .5s var(--colpo);transform-origin:0 50%}
 @media (hover:hover){.righe a:hover{padding-left:3vw}.righe a:hover .nome{transform:rotate(-1.2deg)}}
 .date-home{padding:var(--aria) var(--m)}
+.date-home li:nth-child(n+4){display:none} /* in home le prossime tre: passata una data, sale la successiva */
 
 /* ---------------------------------------------------------------- date */
 .date li{display:grid;grid-template-columns:minmax(6.4em,1fr) 1.5fr 1.7fr;gap:4px 30px;align-items:baseline;padding:20px 0;border-top:2px solid}
