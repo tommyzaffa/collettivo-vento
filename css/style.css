@@ -48,11 +48,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .salta:focus{position:fixed;z-index:99;top:10px;left:10px;background:#fff;padding:.6em 1em}
 .carta{fill:#fff}
 main{position:relative;z-index:1}
-#vento{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#vento{position:fixed;left:0;top:0;width:100%;height:100vh;height:calc(100lvh + var(--giunta));pointer-events:none;z-index:0}
 
 /* lettere mosse dal vento */
 .soffia .p{display:inline-block;white-space:nowrap}
 .soffia .l{display:inline-block;transform-origin:50% 85%}
+.mossa .l{will-change:transform}
+.bloccata{overflow:hidden}
 .js .soffia:not(.pronta){visibility:hidden}
 
 /* strisce di carta: i bottoni */
@@ -67,12 +69,26 @@ main{position:relative;z-index:1}
 .striscia.attesa,.striscia.attesa:hover{background:#e9ebee;color:var(--grigio);transform:none}
 .lab-testa .striscia.attesa{background:#fff}
 
+/* ---------------------------------------------------------------- bordi dello schermo su iPhone
+   Safari prolunga il colore di queste due strisce sotto l'ora e dietro la sua barra: la pagina non ci scorre piu' dietro */
+:root{--giunta:0px}
+.bordo{display:none}
+@supports (-webkit-touch-callout:none){
+  :root{--giunta:72px} /* da dove finisce la finestra di Safari al bordo fisico dello schermo */
+  .bordo{display:block;position:fixed;z-index:30;left:0;right:0;height:6px;background-color:#fff;pointer-events:none}
+  .bordo.su{top:0}.bordo.giu{bottom:0}
+  .sul-palco:not(.menu-aperto) .bordo.giu{display:none}
+  html .prova-font{bottom:12px;border-bottom:2px solid}
+}
+
 /* ---------------------------------------------------------------- testata */
 .testata{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px var(--m);transition:transform .5s var(--scivola),background .3s}
 .testata.su{transform:translateY(-105%)}
 .testata.piena{background:#fff}
 .testata-logo{width:66px;flex:none}
-.testata-logo .marchio{width:100%;overflow:visible}
+.marchio{position:relative;display:block;aspect-ratio:1}
+.marchio img{position:absolute;left:0;top:0;width:100%}
+.marchio .gira{left:14.5%;top:14.5%;width:72%;will-change:transform}
 .menu{display:flex;gap:clamp(14px,1.9vw,34px);align-items:center}
 .menu a{text-decoration:none;font:700 clamp(.98rem,.8rem + .36vw,1.18rem)/1.1 var(--tit);letter-spacing:-.01em}
 .menu>li{position:relative}
@@ -102,19 +118,20 @@ main{position:relative;z-index:1}
 }
 
 /* ---------------------------------------------------------------- palco */
-.palco{position:relative;height:calc(100vh*(1.9 + var(--passi,5)*.95));background:transparent}
-.scena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.palco{position:relative;height:calc(100vh*var(--schermi,7));height:calc(100lvh*var(--schermi,7) + var(--giunta))}
+.scena{position:sticky;top:0;height:100vh;height:calc(100lvh + var(--giunta));overflow:hidden;contain:layout paint style}
+.metro{position:absolute;width:0;height:100vh;height:100svh;visibility:hidden}
 .pale,.anello,.ruota{position:absolute;left:0;top:0;will-change:transform;max-width:none}
-.pale{overflow:visible}
-.anello{transform-origin:50% 50%}
+.anello{will-change:transform,opacity}
 .ruota{width:0;height:0}
 .attore{position:absolute;left:0;top:0;transform-origin:0 0}
-.attore img{position:absolute;left:0;bottom:0;height:calc(var(--u)*var(--h));width:auto;max-width:none;transform-origin:50% 100%;will-change:transform}
+.attore img{position:absolute;left:0;bottom:0;height:calc(var(--u)*var(--h));width:auto;max-width:none;transform-origin:50% 100%;will-change:transform,opacity;opacity:0}
 .volanti{position:absolute;inset:0}
-.volante{position:absolute;left:0;top:0;will-change:transform}
+.volante{position:absolute;left:0;top:0;will-change:transform,opacity}
 .volante img{height:calc(min(1vh,1.05vw)*var(--h));width:auto;max-width:none;transform:translate(-50%,-50%)}
-.apertura{position:absolute;inset:auto var(--m) clamp(20px,3.6vh,44px);display:flex;align-items:flex-end;justify-content:space-between;gap:30px;pointer-events:none}
+.apertura{position:absolute;inset:auto var(--m) calc(clamp(20px,3.6vh,44px) + 100lvh - 100svh + var(--giunta));will-change:transform,opacity;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;pointer-events:none}
 .apertura>*{pointer-events:auto}
+.apertura.via{visibility:hidden}
 .domanda{font:italic 700 calc(clamp(2.5rem,5.6vw,6.4rem)*var(--k))/.88 var(--tit);letter-spacing:var(--stretto);max-width:7.2em}
 .apertura-testo{max-width:19.5em;display:grid;gap:16px;justify-items:start}
 .soffio{display:inline-flex;gap:.7em;align-items:center;font-weight:700;padding:.55em 0;border-bottom:3px solid}
@@ -122,7 +139,7 @@ main{position:relative;z-index:1}
 .soffio:hover svg{transform:translateX(9px)}
 .soffio.ascolta{color:var(--rosso)}
 .titoli{position:absolute;inset:0;pointer-events:none}
-.titolo-spettacolo{position:absolute;left:var(--m);top:50%;width:50vw;transform:translateY(-50%);display:grid;gap:clamp(12px,2vh,24px);justify-items:start;visibility:hidden}
+.titolo-spettacolo{position:absolute;left:var(--m);top:50svh;width:50vw;transform:translateY(-50%);display:grid;gap:clamp(12px,2vh,24px);justify-items:start;visibility:hidden}
 .titolo-spettacolo.attivo{visibility:visible;pointer-events:auto}
 .titolo-spettacolo h2{font-size:calc(min(14vw,27svh,94vw/var(--n))*var(--k));line-height:.93;margin:0 0 .08em -.04em}
 .titolo-spettacolo a{text-decoration:none}
@@ -138,7 +155,7 @@ main{position:relative;z-index:1}
 .riga{display:block}
 .riga:nth-child(2){margin-left:.9em}
 .manifesto div{display:grid;gap:1em}
-.gruppo{overflow-x:clip;padding:30px 0 0;margin-bottom:-2.6vw}
+.gruppo{overflow-x:clip;padding:30px 0 0;margin-bottom:-5.4vw}
 .gruppo-fila{display:flex;justify-content:center;align-items:flex-end;padding:0 2vw;height:clamp(300px,37vw,700px)}
 .ritratto{position:relative;flex:0 1 15.5%;min-width:0;align-self:flex-end;text-decoration:none}
 .gruppo .ritratto{margin:0 -1.1vw}
@@ -147,11 +164,13 @@ main{position:relative;z-index:1}
 .ritratto:hover{z-index:5}
 .ritratto:is(:hover,:focus-visible) .sagoma{transform:translateY(-5%) rotate(-2deg)}
 .ritratto:is(:hover,:focus-visible) .pala-sola{opacity:1;transform:rotate(calc((var(--i,0) - 3)*5deg))}
-.gruppo .ritratto span{position:absolute;z-index:2;left:50%;bottom:7%;translate:-50% 0;white-space:nowrap;background:#fff;padding:.5em 1em .55em;font-size:.95rem;line-height:1.25;clip-path:var(--striscia);opacity:0;transform:translateX(-30px) rotate(-5deg);transition:.4s var(--colpo),opacity .15s}
+.gruppo .ritratto span{position:absolute;z-index:2;left:50%;bottom:19%;translate:-50% 0;white-space:nowrap;background:#fff;padding:.5em 1em .55em;font-size:.95rem;line-height:1.25;clip-path:var(--striscia);opacity:0;transform:translateX(-30px) rotate(-5deg);transition:.4s var(--colpo),opacity .15s}
 .gruppo .ritratto:is(:hover,:focus-visible) span{opacity:1;transform:rotate(-2deg)}
 .gruppo b{display:block;font:700 1.75rem/1 var(--tit);letter-spacing:-.02em}
 
-.prato{position:relative;background:var(--prato);clip-path:polygon(0 3vw,34% .6vw,71% 2.6vw,100% 0,100% calc(100% - 2.4vw),58% 100%,22% calc(100% - 2vw),0 calc(100% - .4vw));padding:var(--aria) var(--m) calc(var(--aria)*.9);margin-top:-2px}
+.prato{position:relative;z-index:0}
+.prato::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--prato);clip-path:polygon(0 3vw,34% .6vw,71% 2.6vw,100% 0,100% calc(100% - 2.4vw),58% 100%,22% calc(100% - 2vw),0 calc(100% - .4vw))}
+.prato{padding:var(--aria) var(--m) calc(var(--aria)*.9);margin-top:-2px}
 .prato h2{font-size:calc(clamp(2.7rem,9.4vw,11.4rem)*var(--k));line-height:.84}
 .prato blockquote{font:italic 400 clamp(1.4rem,2.5vw,2.5rem)/1.2 var(--tit);max-width:23em;margin:clamp(20px,3vw,44px) 0 0 auto}
 .giochi{display:grid;grid-template-columns:1.05fr 1.2fr 1.35fr;gap:3vw;align-items:end;margin:clamp(20px,3vw,50px) 0}
@@ -190,8 +209,8 @@ main{position:relative;z-index:1}
 .testa-testo{display:grid;gap:clamp(18px,2.4vw,34px);justify-items:start;min-width:0}
 .testa-testo>*{max-width:100%}
 .testa-figura{position:relative;height:min(78svh,52vw);display:grid;grid-template:100%/100%;place-items:end center}
-.testa-figura .pala-sola{position:absolute;height:104%;width:auto;max-width:none;left:50%;top:50%;overflow:visible;translate:-50% -50%;animation:pala 1.2s .1s var(--colpo) backwards;transform:rotate(9deg)}
-.testa-figura .sagoma{position:relative;height:88%;width:auto;max-width:112%;object-fit:contain;object-position:50% 100%;transform-origin:50% 92%}
+.testa-figura .pala-sola{position:absolute;inset:3%;height:94%;width:94%;max-width:none;overflow:visible;animation:pala 1.2s .1s var(--colpo) backwards;transform:rotate(9deg)}
+.testa-figura .sagoma{position:relative;height:88%;width:auto;max-width:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 92%;will-change:transform}
 @keyframes pala{from{transform:rotate(-190deg) scale(.1);opacity:0}}
 .intro{max-width:37em;display:grid;gap:1em}
 .sottotitolo{font:italic 700 clamp(1.5rem,2.9vw,3rem)/1.05 var(--tit);letter-spacing:-.02em}
@@ -208,7 +227,9 @@ main{position:relative;z-index:1}
 .rosa{padding:var(--aria) var(--m) 0}
 .rosa-griglia{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:4vw}
 .rosa-bussola{position:sticky;top:0;height:100svh;display:grid;place-items:center}
-.bussola{width:100%;max-height:86svh;overflow:visible}
+.quadrante{display:grid;width:100%}
+.quadrante>svg{grid-area:1/1;width:100%;height:100%;max-height:86svh;overflow:visible}
+.quadrante>.ago{transform-origin:50% 50.4%;will-change:transform;pointer-events:none}
 .bussola text{font:700 25px var(--tit);letter-spacing:-.02em;transition:font-size .3s}
 .bussola a{text-decoration:none;opacity:.9}
 .bussola circle{transition:r .35s var(--colpo)}
@@ -218,7 +239,9 @@ main{position:relative;z-index:1}
 .grande-r .sagoma{width:100%;margin:0}
 .grande-r .pala-sola{opacity:1;transform:rotate(8deg);bottom:-4%}
 .grande-r:hover .pala-sola{transform:rotate(-14deg)}
+.grande-r .pala-sola{width:106%}
 .vento-membro h3{margin-left:-24%;position:relative;z-index:2}
+.grande-r{transform-origin:50% 100%}
 .vento-nome{display:block;font-size:calc(clamp(2.9rem,6.6vw,8rem)*var(--k))}
 .poesia{font:400 italic clamp(1.25rem,1.75vw,1.9rem)/1.3 var(--tit);margin:1em 0 1.2em}
 
@@ -276,8 +299,8 @@ aside p{margin-top:1.4em}
 .stampa p{font:italic 400 clamp(1.3rem,1.9vw,2rem)/1.28 var(--tit)}
 .stampa footer{margin-top:1em;color:var(--grigio)}
 .prossimo{position:relative;display:grid;gap:10px;align-content:center;min-height:62vh;background:var(--c);padding:60px var(--m);text-decoration:none;overflow:clip}
-.prossimo b{font:700 calc(clamp(3.2rem,11.4vw,13.5rem)*var(--k))/.84 var(--tit);letter-spacing:var(--stretto);position:relative;z-index:2;max-width:9em}
-.prossimo .sagoma{position:absolute;right:4vw;bottom:-3%;height:88%;width:auto;max-width:52vw;object-fit:contain;object-position:50% 100%;transition:transform .7s var(--colpo);transform-origin:50% 100%}
+.prossimo b{font:700 calc(clamp(3.2rem,11.4vw,13.5rem)*var(--k))/.84 var(--tit);letter-spacing:var(--stretto);position:relative;z-index:2;max-width:min(9em,62vw)}
+.prossimo .sagoma{position:absolute;right:4vw;bottom:9%;height:80%;width:auto;max-width:34vw;object-fit:contain;object-position:50% 100%;transition:transform .7s var(--colpo);transform-origin:50% 100%}
 .prossimo:hover .sagoma{transform:rotate(-4deg) translateY(-3%)}
 .prossimo+*{margin-top:0}
 
@@ -307,7 +330,7 @@ aside p{margin-top:1.4em}
 .gioco-riga{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;text-decoration:none}
 li:nth-child(even)>.gioco-riga .gioco-figura{order:2}
 .gioco-figura{position:relative;height:min(74svh,44vw);display:grid;grid-template:100%/100%;place-items:end center}
-.gioco-figura .pala-sola{position:absolute;height:100%;width:auto;max-width:none;overflow:visible;left:50%;translate:-50% 0;transform:rotate(12deg);transition:transform .9s var(--colpo)}
+.gioco-figura .pala-sola{position:absolute;inset:3%;height:94%;width:94%;max-width:none;overflow:visible;transform:rotate(12deg);transition:transform .9s var(--colpo)}
 .gioco-figura .sagoma{position:relative;height:90%;width:auto;max-width:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;transition:transform .6s var(--colpo)}
 .gioco-riga:hover .pala-sola{transform:rotate(84deg)}
 .gioco-riga:hover .sagoma{transform:rotate(-3deg) translateY(-2%)}
@@ -329,7 +352,8 @@ li:nth-child(even)>.lab-riga .lab-figura{order:2}
 .aeroplano .scia{animation:scia 2.6s linear infinite}
 @keyframes plana{50%{transform:translate(14px,-16px) rotate(-5deg)}}
 @keyframes scia{to{stroke-dashoffset:-74}}
-.lab-testa{background:var(--c);min-height:72svh;clip-path:polygon(0 0,100% 0,100% calc(100% - 3vw),61% 100%,24% calc(100% - 2.4vw),0 calc(100% - .3vw))}
+.lab-testa{position:relative;z-index:0;min-height:72svh}
+.lab-testa::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--c);clip-path:polygon(0 0,100% 0,100% calc(100% - 3vw),61% 100%,24% calc(100% - 2.4vw),0 calc(100% - .3vw))}
 .lab-testa h1{font-size:calc(clamp(3rem,10vw,12.4rem)*var(--k));max-width:9.5em}
 .lab-testa .striscia.chiara{background:#fff}
 .rivolto{padding:clamp(50px,8vw,130px) var(--m);display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:30px}
@@ -354,9 +378,7 @@ li:nth-child(even)>.lab-riga .lab-figura{order:2}
 .fondo-note{font-size:.95rem}
 
 /* ---------------------------------------------------------------- cambio pagina */
-.sipario{position:fixed;inset:0;z-index:50;pointer-events:none;visibility:hidden;overflow:hidden}
-.sipario svg{position:absolute;left:50%;top:50%;width:260vmax;height:260vmax;max-width:none;translate:-50% -50%;overflow:visible}
-.sipario polygon{stroke:#111;stroke-width:3;stroke-linejoin:round;will-change:transform}
+.sipario{position:fixed;left:0;top:0;width:100%;height:100vh;height:calc(100lvh + var(--giunta));z-index:50;pointer-events:none;visibility:hidden}
 
 /* ---------------------------------------------------------------- finestre */
 dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:#fff;color:var(--inchiostro)}
@@ -397,6 +419,7 @@ dialog::backdrop{background:#fff}
   .gruppo .ritratto{flex:0 0 27%;margin:0 -1.4vw}
   .gruppo .ritratto:nth-child(n+5){margin-top:-9vw;z-index:2;flex-basis:33%}
   .gruppo .ritratto span{display:none}
+  .gruppo{margin-bottom:-8vw}
   .prato blockquote{margin-left:0}
   .giochi{grid-template-columns:1fr;gap:46px}
   .gioco .sagoma{max-height:none;height:78vw}
@@ -405,7 +428,8 @@ dialog::backdrop{background:#fff}
   .passate small{display:block;margin:0}
   .rosa-griglia{display:block}
   .rosa-bussola{height:auto;top:0;z-index:4;background:#fff;padding:8px 0 4px;margin:0 calc(var(--m)*-1)}
-  .bussola{height:31svh;width:auto;margin:0 auto}
+  .rosa-bussola::after{content:"";position:absolute;left:0;right:0;top:100%;height:20px;background:linear-gradient(#fff,rgba(255,255,255,0));pointer-events:none}
+  .quadrante>svg{height:31svh}
   .bussola text{font-size:30px}.bussola a.qui text{font-size:36px}
   .vento-membro{min-height:0;grid-template-columns:1fr;padding:40px 0 70px;gap:0;scroll-margin-top:32svh}
   .grande-r{width:62%;margin:0 auto}
@@ -419,8 +443,9 @@ dialog::backdrop{background:#fff}
   .gioco-figura{height:92vw}
   .gioco-testo b,.lab-testo b{font-size:calc(13vw*var(--k))}
   .due-venti b{font-size:calc(8vw*var(--k))}
-  .prossimo{min-height:70vw;align-content:start}
-  .prossimo .sagoma{height:58%;max-width:80vw}
+  .prossimo{min-height:92vw;align-content:start}
+  .prossimo b{max-width:none}
+  .prossimo .sagoma{height:47%;max-width:64vw}
   .iscrizione div{flex-direction:column;align-items:flex-start}
   .iscrizione input{width:100%}
   .lente[open]{grid-template-columns:1fr 1fr;padding:80px 14px 14px}
@@ -433,7 +458,7 @@ dialog::backdrop{background:#fff}
 @media (max-width:760px),(max-aspect-ratio:9/10){
   .solo-largo{display:none}
   .volante img{height:calc(min(1.12vw,.56svh)*var(--h))}
-  .apertura{flex-direction:column;align-items:flex-start;gap:14px;bottom:22px}
+  .apertura{flex-direction:column;align-items:flex-start;gap:14px;bottom:calc(22px + 100lvh - 100svh + var(--giunta))}
   .domanda{font-size:calc(min(13.4vw,6.4svh)*var(--k))}
   .apertura-testo{gap:6px;font-size:max(.98rem,2vw);line-height:1.5;max-width:23em}
   .titolo-spettacolo{top:max(84px,10svh);width:auto;right:var(--m);transform:none;gap:10px}

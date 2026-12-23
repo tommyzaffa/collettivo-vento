@@ -34,8 +34,11 @@ def galleria(pag):
 
 def paragrafi(t): return ''.join(f'<p>{e(x)}</p>' for x in t)
 
-def logo(cls=''):
-    return (f'<svg class="marchio {cls}" viewBox="60 40 880 910" aria-hidden="true"><g class="gira">{g.pale(COLORI)}{g.inchiostro("girandola")}</g>{g.inchiostro("anello")}</svg>')
+def logo():
+    return '<span class="marchio"><img src="images/logo/anello-240.webp" width="240" height="240" alt=""><img class="gira" src="images/logo/girandola-200.webp" width="200" height="200" alt=""></span>'
+
+def pezzo_logo(nome, grande, piccolo, cls):
+    return f'<img class="{cls}" src="images/logo/{nome}-{grande}.webp" srcset="images/logo/{nome}-{piccolo}.webp {piccolo}w, images/logo/{nome}-{grande}.webp {grande}w" sizes="(max-width:760px) 300px, 1000px" width="{grande}" height="{grande}" alt="" draggable="false" fetchpriority="high">'
 
 MENU = [('chi-siamo', 'Chi siamo', []), ('spettacoli', 'Spettacoli', [(o['id'], o['titolo'] + (f". {o['sottotitolo']}" if o['id'] == 'chapeau' else '')) for o in SPET]),
         ('infanzia-adolescenza', 'Infanzia - Adolescenza', [(o['id'], o['titolo']) for o in INF]),
@@ -56,10 +59,6 @@ def pagina(nome, titolo, corpo, sez='', desc=None, colore='#ffffff'):
     t = S['titolo'] if nome == 'index' else f'{titolo} - Collettivo Vento'
     desc = desc or S['descrizione']
     desc = desc if len(desc) < 165 else desc[:160].rsplit(' ', 1)[0] + '...'
-    spicchi = ''
-    for i, c in enumerate(COLORI):
-        a, b = math.radians(72 * i - 90.4), math.radians(72 * (i + 1) - 89.6)
-        spicchi += f'<polygon points="0,0 {1000 * math.cos(a):.1f},{1000 * math.sin(a):.1f} {1240 * math.cos((a + b) / 2):.1f},{1240 * math.sin((a + b) / 2):.1f} {1000 * math.cos(b):.1f},{1000 * math.sin(b):.1f}" fill="{c}"/>'
     prova = ''
     if S.get('bozza'):
         prova = '<div class="prova-font" role="group" aria-label="Prova i caratteri"><span>Prova i font</span>' + ''.join(f'<button type="button" data-font="{k}" style="font-family:{f}" aria-label="{n}" title="{n}">Aa</button>' for k, f, n in (('rosario', 'Rosario', 'Rosario + Plus Jakarta'), ('alegreya', 'Alegreya', 'Alegreya + Alegreya Sans'), ('bitter', 'Bitter', 'Bitter + Source Sans 3'))) + '</div>'
@@ -85,7 +84,7 @@ def pagina(nome, titolo, corpo, sez='', desc=None, colore='#ffffff'):
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <canvas id="vento" aria-hidden="true"></canvas>
 <header class="testata">
-  <a class="testata-logo" href="index.html" aria-label="Collettivo Vento, pagina iniziale">{logo('piccolo')}</a>
+  <a class="testata-logo" href="index.html" aria-label="Collettivo Vento, pagina iniziale">{logo()}</a>
   <button class="apri-menu" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span></button>
   <nav id="menu" aria-label="Principale"><ul class="menu">{menu(sez)}</ul></nav>
 </header>
@@ -102,7 +101,8 @@ def pagina(nome, titolo, corpo, sez='', desc=None, colore='#ffffff'):
   </div>
   <p class="fondo-note">Collettivo Vento, Bologna. Associato a Selene Centro Studi Ekodanza, Paleotto 11.</p>
 </footer>
-<div class="sipario" aria-hidden="true"><svg viewBox="-1000 -1000 2000 2000">{spicchi}</svg></div>
+<i class="bordo su" aria-hidden="true"></i><i class="bordo giu" aria-hidden="true"></i>
+<canvas class="sipario" data-colori="{','.join(COLORI)}" aria-hidden="true"></canvas>
 <dialog class="lente" aria-label="Foto ingrandita"><button class="chiudi" type="button">Chiudi</button><button class="prec" type="button" aria-label="Foto precedente">&larr;</button><figure><img alt=""></figure><button class="succ" type="button" aria-label="Foto successiva">&rarr;</button></dialog>
 <dialog class="proiezione" aria-label="Video"><button class="chiudi" type="button">Chiudi</button><div></div></dialog>
 {prova}
@@ -164,13 +164,13 @@ def disegno(tipo, colore):
 
 # ------------------------------------------------------------------ pagine
 def home():
-    volo = [  # sagoma, x, y (centro, in % della scena), altezza (vh), profondità
-        ('cavallo', 14.5, 57, 47, 1.15, ''), ('chapeau', 86, 25, 30, .8, ''), ('invento', 87, 55, 36, 1.25, ''),
-        ('calcio', 17, 21, 22, .65, 'solo-largo'),
+    volo = [  # solo figure intere: sagoma, x, y (centro, in % della scena), x, y su telefono, altezza (vh), profondità
+        ('cavallo', 14.5, 53.5, 16, 50.5, 45, 1.15, ''), ('tira', 85, 23, 82, 17.5, 25, .8, ''), ('torre', 87, 51, 88, 56, 38, 1.25, ''),
+        ('calcio', 17, 21, 0, 0, 22, .65, 'solo-largo'),
     ]
-    v = ''.join(f'<span class="volante {c}" data-x="{x}" data-y="{y}" data-p="{p}" style="--h:{h}">{sagoma(n)}</span>' for n, x, y, h, p, c in volo)
+    v = ''.join(f'<span class="volante {c}" data-x="{x}" data-y="{y}" data-sx="{sx}" data-sy="{sy}" data-p="{p}" style="--h:{h}">{sagoma(n)}</span>' for n, x, y, sx, sy, h, p, c in volo)
     alt = {'masciarone': .5, 'immaginando-utoya': .66, 'gen': .5, 'open-the-windows': .56, 'chapeau': .52}
-    att = ''.join(f'<div class="attore" data-i="{i}" style="--h:{alt[o["id"]]}">{sagoma(o["id"])}</div>' for i, o in enumerate(SPET))
+    att = ''.join(f'<div class="attore" data-giu="{.022 if o["id"] == "gen" else round(alt[o["id"]] * .085, 3)}" style="--h:{alt[o["id"]]}">{sagoma(o["id"])}</div>' for i, o in enumerate(SPET))
     tit = ''.join(f'''<article class="titolo-spettacolo" data-i="{i}" style="--n:{max(len(w) for w in o["titolo"].split())}"><p class="genere">{e(o["genere"])}</p><h2 class="soffia"><a href="{o["id"]}.html">{e(o["titolo"])}</a></h2><p class="frase">“{e(o["frase_breve"])}”</p><a class="striscia" href="{o["id"]}.html" aria-label="Scopri {e(o["titolo"])}">Scopri lo spettacolo</a></article>''' for i, o in enumerate(SPET))
     H = S['home']
     gruppo = ''.join(f'<a class="ritratto" href="{m["id"]}.html" style="--c:{m["colore"]};--i:{i}">{g.pala((i * 2) % 5, m["colore"], i)}{sagoma(m["id"], pigra=True)}<span><b>{e(m["vento"])}</b>{e(m["nome"])}</span></a>' for i, m in enumerate(MEMBRI))
@@ -179,10 +179,11 @@ def home():
     corpo = f'''
 <section class="palco" data-n="{len(SPET)}" aria-label="Collettivo Vento">
   <div class="scena">
+    <i class="metro"></i>
     <h1 class="nascosto">Collettivo Vento</h1>
     <div class="ruota">{att}</div>
-    <svg class="pale" viewBox="160 160 690 690" aria-hidden="true">{g.pale(COLORI)}{g.inchiostro('girandola')}</svg>
-    <svg class="anello" viewBox="0 0 1000 1000" aria-hidden="true">{g.inchiostro('anello')}</svg>
+    {pezzo_logo('girandola', 2000, 1200, 'pale')}
+    {pezzo_logo('anello', 1600, 900, 'anello')}
     <div class="volanti" aria-hidden="true">{v}</div>
     <div class="apertura">
       <p class="domanda soffia" data-ritardo="900">{e(H['domanda'])}</p>
@@ -248,8 +249,8 @@ def bussola():
         px, py = pt(m['gradi'], 176)
         s += (f'<a href="#{m["id"]}" data-vento="{m["id"]}" aria-label="{m["vento"]}, {e(m["nome"])}"><circle cx="{px:.1f}" cy="{py:.1f}" r="9" fill="{m["colore"]}" stroke="#111" stroke-width="2.4"/>'
               f'<text x="{x:.1f}" y="{y + 6 + (-6 if m["gradi"] == 0 else 0):.1f}" text-anchor="{anc}">{m["vento"]}</text></a>')
-    ago = f'<g class="ago"><polygon points="250,92 268,250 250,262 232,250" fill="var(--c,#e8402a)" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/><path d="{g.pastello([(232, 254), (250, 266), (268, 254), (250, 392)], 80, 7, 5, 2)}" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><polygon points="232,252 250,264 268,252 250,398" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/><circle cx="250" cy="252" r="13" fill="#111"/></g>'
-    return f'<svg class="bussola" viewBox="-40 0 580 500" role="img" aria-label="Rosa dei venti con i membri del collettivo">{s}{ago}</svg>'
+    ago = f'<svg class="ago" viewBox="-40 0 580 500" aria-hidden="true"><polygon points="250,92 268,250 250,262 232,250" fill="var(--c,#e8402a)" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/><path d="{g.pastello([(232, 254), (250, 266), (268, 254), (250, 392)], 80, 7, 5, 2)}" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><polygon points="232,252 250,264 268,252 250,398" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/><circle cx="250" cy="252" r="13" fill="#111"/></svg>'
+    return f'<svg class="bussola" viewBox="-40 0 580 500" role="img" aria-label="Rosa dei venti con i membri del collettivo">{s}</svg>{ago}'
 
 def chi_siamo():
     T = S['chi_siamo']
@@ -258,7 +259,7 @@ def chi_siamo():
 <div><h3><span class="soffia vento-nome">{e(m["vento"])}</span></h3><p class="poesia">{e(m["poesia"])}</p><p><a class="striscia" href="{m["id"]}.html">{e(m["nome"])}</a></p></div></article>''' for i, m in enumerate(MEMBRI))
     corpo = testa('Chi siamo') + f'''
 <section class="racconto"><p class="attacco">{e(T[0])}</p><div class="colonne">{paragrafi(T[1:])}</div></section>
-<section class="rosa"><h2 class="soffia">La rosa dei venti</h2><div class="rosa-griglia"><div class="rosa-bussola">{bussola()}</div><div class="rosa-lista">{rosa}</div></div></section>'''
+<section class="rosa"><h2 class="soffia">La rosa dei venti</h2><div class="rosa-griglia"><div class="rosa-bussola"><div class="quadrante">{bussola()}</div></div><div class="rosa-lista">{rosa}</div></div></section>'''
     pagina('chi-siamo', 'Chi siamo', corpo, 'chi-siamo')
 
 def membri():

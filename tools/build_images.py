@@ -136,6 +136,28 @@ def forbici(im, bordo):
     out.alpha_composite(pulita)
     return out.crop(out.getbbox())
 
+def smussa(im, lati=.045, fondo=.16):
+    """dove la foto originale finiva dritta (busto, spalla) taglia una curva a forbice, cosi' la figura non sembra tranciata"""
+    im = im.crop(im.getchannel('A').point(lambda v: 255 * (v > 110)).getbbox())
+    al = im.getchannel('A'); a = np.asarray(al) > 110; W, H = im.size; dr = ImageDraw.Draw(al); rnd = np.random.default_rng(7)
+    def tratti(riga, minimo):
+        lab, n = nd.label(nd.binary_closing(riga, iterations=6)); return [(s[0].start, s[0].stop) for s in nd.find_objects(lab) if s[0].stop - s[0].start > minimo]
+    def curva(da, a_, prof, bordo, mettere, prima=1e9, dopo=1e9):
+        largo = (fondo if bordo == H else lati) * max(W, H); pr, do = min(prima / 2, largo), min(dopo / 2, largo)  # si porta via anche le punte rimaste ai lati
+        n = max(5, round((a_ - da) / 90)); c, r = (da + a_) / 2, (a_ - da) / 2
+        ts = np.linspace(-1, 1, n + 1); pts = [(c + r * t * 1.04, bordo - prof * abs(t) ** 2.2 + rnd.uniform(-.06, .06) * prof) for t in ts]
+        alto = bordo - prof * 1.12
+        dr.polygon([mettere(da - pr, alto)] + [mettere(x, y) for x, y in pts] + [mettere(a_ + do, alto), mettere(a_ + do, bordo + 30), mettere(da - pr, bordo + 30)], fill=0)
+    sotto = tratti(a[H - 5:H - 1].any(0), W * .16)
+    for i, (da, a_) in enumerate(sotto):
+        curva(da, a_, min(.13 * H, .24 * (a_ - da)), H, lambda x, y: (x, y), da - sotto[i - 1][1] if i else 1e9, sotto[i + 1][0] - a_ if i + 1 < len(sotto) else 1e9)
+    for da, a_ in tratti(a[:, W - 5:W - 1].any(1), H * .1): curva(da, a_ + .1 * H, min(.09 * W, .16 * (a_ - da)), W, lambda x, y: (y, x))
+    for da, a_ in tratti(a[:, 1:5].any(1), H * .1): curva(da, a_ + .1 * H, min(.09 * W, .16 * (a_ - da)), 0, lambda x, y: (-y, x))
+    im.putalpha(al.filter(ImageFilter.GaussianBlur(.8))); return im
+
+# figure intere: i piedi poggiano dritti, non vanno smussate
+INTERE = {'ali', 'calcio', 'cavallo', 'gen', 'tira', 'torre'}
+
 def una_sagoma(nome):
     src, lato, r, bn = SAGOME[nome]
     (OUT / 'sagome').mkdir(parents=True, exist_ok=True)
@@ -147,6 +169,8 @@ def una_sagoma(nome):
     if nome in TOGLI:
         im = im.crop(im.getchannel('A').point(lambda v: 255 * (v > 110)).getbbox()); al = im.getchannel('A')
         ImageDraw.Draw(al).polygon([(x * im.width, y * im.height) for x, y in TOGLI[nome]], fill=0); im.putalpha(al.filter(ImageFilter.GaussianBlur(.8)))
+    if nome not in INTERE:
+        im = smussa(im, **({'lati': 0, 'fondo': 0} if nome == 'gen-scuola' else {'lati': 0} if nome == 'velo' else {}))
     if bn:
         al = im.getchannel('A'); g = ImageOps.grayscale(im.convert('RGB'))
         v = np.asarray(g)[np.asarray(al) > 128]; lo, hi = np.percentile(v, (1, 99.2))

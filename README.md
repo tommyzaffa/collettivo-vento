@@ -58,3 +58,11 @@ I PDF in `schede/` contengono telefoni ed email personali, quindi per ora non so
 ## Newsletter
 
 La newsletter per ora apre la posta con la richiesta già scritta: va collegata a un servizio di invio quando il collettivo ne sceglie uno.
+
+## Girandola e logo
+
+La girandola e l'anello in movimento sono immagini già pronte in `images/logo/`, così scorrono senza scatti. Se cambiano i colori degli spettacoli vanno rifatte (serve Google Chrome):
+
+```
+python3 tools/build_logo.py
+```
