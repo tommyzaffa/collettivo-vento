@@ -39,8 +39,8 @@
   {"data": "2026-12-18", "titolo": "gen", "tipo": "Spettacolo", "luogo": "Auditorium Fabrizio De André e Circolo Matteotti", "citta": "Borzonasca, Sestri Levante"},
   {"data": "2026-12-19", "titolo": "gen", "tipo": "Spettacolo", "luogo": "Pandemonium Teatro", "citta": "Bergamo"},
   {"data": "2027-01-05", "titolo": "open-the-windows", "tipo": "Spettacolo", "luogo": "", "citta": "Calci (PI)"},
-  {"data": "2027-01-15", "titolo": "cantastorie", "tipo": "Spettacolo per le scuole", "luogo": "", "citta": "Milano"},
-  {"data": "2027-02-10", "titolo": "gen", "tipo": "Spettacolo per le scuole", "luogo": "", "citta": "Milano"},
-  {"data": "2027-02-14", "titolo": "cantastorie", "tipo": "Spettacolo", "luogo": "", "citta": "Cremona"},
+  {"data": "2027-01-15", "titolo": "cantastorie", "tipo": "Spettacolo per le scuole", "luogo": "Scuola Rinnovata Pizzigoni", "citta": "Milano"},
+  {"data": "2027-02-10", "titolo": "gen", "tipo": "Spettacolo per le scuole", "luogo": "Scuola Rinnovata Pizzigoni", "citta": "Milano"},
+  {"data": "2027-02-14", "titolo": "cantastorie", "tipo": "Spettacolo", "luogo": "Soms Teatro", "citta": "Torre de’ Picenardi (CR)"},
   {"data": "2027-02-25", "titolo": "gen", "tipo": "Spettacolo", "luogo": "Teatro Borsoni", "citta": "Brescia"}
 ]
